@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBIT School Information System - Intake Registration</title>
+    <style>
+        body {
+            background-image: url(pic/all-bg.png);          
+            background-size: 105% auto;
+            background-attachment: fixed;
+        }
+        .bg1 {
+            background-color: #f2f2f2;
+            width: 270%;
+            margin-left: -98%;
+            height: 30%;
+            margin-bottom: 55px;
+            max-width: 600px;
+            height: auto;
+            border-radius: 15px;
+            padding: 20px; 
+            box-shadow: 2px 4px 4px 4px rgba(0, 0, 1, 0.1);
+            position: relative;    
+        }
+        .intakebtn {
+            margin-right: -62%;
+            margin-top: 9%; 
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;                
+        }
+        .coursebtn {
+            margin-left: 61%;
+            margin-top: -18%; 
+            display: none; 
+        }
+        .courseright, .courseleft {
+            background-color: #333;
+            color: white;
+            border: 2px solid black;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 15px;
+            transition: background-color 0.3s ease;
+            font-family: 'Consolas', sans-serif;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+        .courseright {
+            border-radius: 0px 15px 15px 0px;
+        }
+        .courseleft {
+            border-radius: 15px 0px 0px 15px;
+        }
+        .courseright:hover, .courseleft:hover {
+            background-color: whitesmoke;
+            color: black;
+            border: 2px solid #510088;
+        }
+        .form-container {
+            display: none;          
+        }
+
+        table {
+            width: 40%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            font-family: 'Arial', sans-serif;
+            font-size: 16px;
+            color: #333;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #f9f9f9;
+            margin-bottom: 5%;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        table th {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;                    
+        }
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;            
+        }
+        table tr:last-of-type {
+            border-bottom: 3px solid #333;           
+        }
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        table caption {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: black;
+        }
+        .button {
+            background-color: #510088;
+            color: white;
+            border: 2px solid #510088;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;    
+            margin-bottom: 15px;
+            transition: background-color 0.3s ease;
+            font-family: 'Consolas', sans-serif;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+
+        }
+        input[type="radio"] {
+            display: none;
+        }
+        .button:hover {
+            background: linear-gradient(135deg, #d1b3e0, #510088);  
+            color: #510088;
+            border: 2px solid #510088;
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        #show-form, #show-details {
+            display: none;
+        }
+        #show-details:checked ~ .coursebtn {
+            display: flex;
+        }
+        #show-form:checked ~ .form-container {
+            display: block;
+        }
+        #show-dse:checked ~ .software-table,
+        #show-dip:checked ~ .it-support-table {
+            display: table;
+        }
+        #show-dse:checked ~ .it-support-table,
+        #show-dip:checked ~ .software-table {
+            display: none; 
+        }       
+        @media (max-width: 768px) {
+            .intakebtn {
+                margin-top: 74%;
+                margin-right: 2%;                            
+                width: 77%;
+                text-align: center;  
+                flex-direction: column;
+                display: flex;
+            }
+            .form-container {
+                margin-top: -54%;
+            }
+            body {
+                background-image: url(pic/all-bg.png), url(pic/all-bg2.png);
+                background-position: top 55px center, bottom -55px center;
+                background-size: 100% 50%, 100% 50%;
+                background-repeat: no-repeat, no-repeat;
+            }
+            .coursebtn {
+               margin-top: -577px;
+               margin-bottom: -180px;
+            }
+            .software-table, .it-support-table {
+                margin-top: 160px;
+            }
+            table {                
+                margin-bottom: 8%;
+            }  
+            .bg1 {          
+                width: 200%; 
+                margin-left: -60%;
+            }  
+            table {
+                width: 80%;
+            }        
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>  
+        <img src="pic/sbit.png" class="logo">
+        <div class="fontlogo1"><p><b>SKILL BASED</b></p></div> 
+        <div class="fontlogo2"><p>IT TRAINING</p></div>        
+        <div style="display: flex; justify-content: flex-end; margin-right: 3%; margin-top: -50px; font-size: 20px;">
+            <div class="dropdown">
+                <a href="HomePage.html"><b>Home</b></a>
+                <span class="arrow">&#9662;</span>
+                <div class="dropdown-content">
+                    <a href="HomePage.html#Course">Course</a>
+                    <a href="HomePage.html#Partnering">Partnering</a> 
+                    <a href="HomePage.html#Campuses">Campuses</a>  
+                </div>
+            </div>
+            <a href="Registration.html"><b>Student</b></a>
+            <a href="IntakePage.html#show-form"><b>Intake</b></a>
+            <a href="UserPage.html"><b>User</b></a>
+            <a href="ResultsPage.html"><b>Results</b></a>
+        </div>
+    </header>
+
+    <h1 class="topspace" style="margin-bottom: 20px;">Intake Registration</h1>
+
+    
+    <input type="radio" name="view" id="show-form" checked>
+    <input type="radio" name="view" id="show-details">
+
+    <div class="intakebtn">
+        <label for="show-form" class="button">Add New Intake</label>
+        <label for="show-details" class="button">Intake Details</label>
+    </div>
+     
+    <input type="radio" name="course" id="show-dip" >
+    <input type="radio" name="course" id="show-dse" checked >
+    <div class="coursebtn">        
+        <label for="show-dse" class="courseleft">DSE</label>
+        <label for="show-dip" class="courseright" style="margin-left: -8.5px;">DIP</label>
+    </div>
+
+    <div class="form-container">
+        <form class="bg1" style="margin-top: -260px;">
+            <div class="TopBackground"></div>
+            <img src="pic/icon.png" style="width: 7%; margin-left: 80%; margin-top: -2.6%;">
+            <label for="intake_name" style="margin-top: -2%;">Intake Name:</label><br>
+            <input type="text" id="intake_name" name="intake_name"><br><br>
+
+            <label for="start_date">Start Date:</label><br>
+            <input type="date" id="start_date" name="start_date"><br><br>
+
+            <label for="end_date">End Date:</label><br>
+            <input type="date" id="end_date" name="end_date"><br><br>
+            <button type="reset" style="background: none; border: none; cursor: pointer; padding: 0;">
+                <img src="pic/delete (1).png" style="width: 24px; margin-left: 93%; margin-top: -1%; margin-bottom: 10px;">
+            </button>
+            <input type="submit" value="Register Intake" >
+        </form>             
+    </div>    
+    
+    <table class="software-table">  
+        <caption>DSE Intake</caption>      
+        <thead>
+            <tr>                              
+                <th>Intake Name</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Mar'24</td>
+                <td>2024-03-24</td>
+                <td>2025-03-24</td>
+            </tr>
+            <tr>
+                <td>Nov'24</td>
+                <td>2024-01-01</td>
+                <td>2025-01-27</td>
+            </tr>
+            <tr>
+                <td>Mar'24</td>
+                <td>2024-03-24</td>
+                <td>2025-03-24</td>
+            </tr>
+            <tr>
+                <td>Nov'24</td>
+                <td>2024-01-01</td>
+                <td>2025-01-27</td>
+            </tr>
+            <tr>
+                <td>Mar'24</td>
+                <td>2024-03-24</td>
+                <td>2025-03-24</td>
+            </tr>
+            <tr>
+                <td>Nov'24</td>
+                <td>2024-01-01</td>
+                <td>2025-01-27</td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="it-support-table">
+        <caption>DIP Intake</caption>  
+        <thead>
+            <tr>                             
+                <th>Intake Name</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Aug'24</td>
+                <td>2022-03-24</td>
+                <td>2023-03-24</td>
+            </tr>  
+            <tr>
+                <td>Feb'24</td>
+                <td>2022-03-24</td>
+                <td>2023-03-24</td>
+            </tr>  
+            <tr>
+                <td>Aug'24</td>
+                <td>2022-03-24</td>
+                <td>2023-03-24</td>
+            </tr>  
+            <tr>
+                <td>Feb'24</td>
+                <td>2022-03-24</td>
+                <td>2023-03-24</td>
+            </tr>  
+            <tr>
+                <td>Aug'24</td>
+                <td>2022-03-24</td>
+                <td>2023-03-24</td>
+            </tr>          
+        </tbody>
+    </table>
+    
+    <footer>
+        <p style="margin-top: 0.5%;">&copy; SBIT School Information System</p>
+    </footer>
+    
+</body>
+</html>

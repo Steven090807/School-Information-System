@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBIT School Information System - Results</title>
+    <style>
+        body {
+            background-image: url(pic/all-bg.png);          
+            background-size: 105% auto;
+            background-attachment: fixed;
+        }        
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            font-family: 'Arial', sans-serif;
+            font-size: 16px;
+            color: #333;
+            background-color: #f9f9f9;
+            margin-bottom: 50px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        table th {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 2px solid #ddd;
+        }
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;            
+        }
+        table tr:last-of-type {
+            border-bottom: 4px solid #333;           
+        }
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        table {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        @media (max-width: 768px) {
+            body {
+                background-image: url(pic/all-bg.png), url(pic/all-bg2.png);
+                background-position: top 58px center, bottom -170px center;
+                background-size: 100% 60%, 100% 60%;
+                background-repeat: no-repeat, no-repeat;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>        
+        <img src="pic/sbit.png" class="logo">
+        <div class="fontlogo1"><p><b>SKILL BASED</b></p></div> 
+        <div class="fontlogo2"><p>IT TRAINING</p></div>        
+        <div style="display: flex; justify-content: flex-end; margin-right: 3%; margin-top: -50px; font-size: 20px; ">
+            <div class="dropdown">
+                <a href="HomePage.html"><b>Home</b></a>
+                <span class="arrow">&#9662;</span>
+                <div class="dropdown-content">
+                    <a href="HomePage.html#Course">Course</a>
+                    <a href="HomePage.html#Partnering">Partnering</a> 
+                    <a href="HomePage.html#Campuses">Campuses</a>  
+                </div>                
+            </div>    
+            <a href="Registration.html"><b>Student</b></a>
+            <a href="IntakePage.html"><b>Intake</b></a>
+            <a href="UserPage.html"><b>User</b></a>
+            <a href="ResultsPage.html"><b>Results</b></a>                    
+        </div> 
+    </header>
+    <h1 class="topspace">Student Results</h1>
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>John</td>
+                    <td>Object Oriented Programming - C#</td>
+                    <td>85</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td>Lee</td>
+                    <td>Application Development I - OOP, C# and MySQL</td>
+                    <td>85</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td>Goh</td>
+                    <td>Advanced Web Application Design - PHP and MySQL</td>
+                    <td>85</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td>Steven</td>
+                    <td>Web Application Fundamentals - HTML, C#, MySQL</td>
+                    <td>85</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td>David</td>
+                    <td>System Analysis and Design</td>
+                    <td>85</td>
+                    <td>A</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    <footer>
+        <p style="margin-top: 0.5%;">&copy; SBIT School Information System</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBIT School Information System - User Registration</title>
+    <style>
+        body {
+            background-image: url(pic/all-bg.png);          
+            background-size: 105% auto;
+            background-attachment: fixed;
+        }
+        .bg1 {
+            background-color: #f2f2f2;
+            width: 270%;
+            margin-left: -98%;
+            height: 30%;
+            margin-bottom: 55px;
+            max-width: 600px;
+            height: auto;
+            border-radius: 15px;
+            padding: 20px; 
+            box-shadow: 2px 4px 4px 4px rgba(0, 0, 1, 0.1);
+            position: relative;    
+        }
+        input[type="text"], input[type="email"], input[type="date"], input[type="tel"], input[type="password"], 
+        select {
+            padding: 8px;
+            margin-bottom: -20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        @media (max-width: 768px) {
+            body {
+                background-image: url(pic/all-bg.png), url(pic/all-bg2.png);
+                background-position: top 55px center, bottom -55px center;
+                background-size: 100% 50%, 100% 50%;
+                background-repeat: no-repeat, no-repeat;
+            }
+            .bg1 {          
+                width: 200%; 
+                margin-left: -60%;
+            }  
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="pic/sbit.png" class="logo">
+        <div class="fontlogo1"><p><b>SKILL BASED</b></p></div> 
+        <div class="fontlogo2"><p>IT TRAINING</p></div>        
+        <div style="display: flex; justify-content: flex-end; margin-right: 3%; margin-top: -50px; font-size: 20px; ">
+            <div class="dropdown">
+                <a href="HomePage.html"><b>Home</b></a>
+                <span class="arrow">&#9662;</span>
+                <div class="dropdown-content">
+                    <a href="HomePage.html#Course">Course</a>
+                    <a href="HomePage.html#Partnering">Partnering</a> 
+                    <a href="HomePage.html#Campuses">Campuses</a>  
+                </div>               
+            </div> 
+            <a href="Registration.html"><b>Student</b></a>
+            <a href="IntakePage.html"><b>Intake</b></a>
+            <a href="UserPage.html"><b>User</b></a>
+            <a href="ResultsPage.html"><b>Results</b></a>                       
+        </div>        
+    </header>
+    <h1 class="topspace">User Registration</h1>
+    <main>
+        <form class="bg1">
+            <div class="TopBackground"></div>
+            <img src="pic/icon.png" style="width: 7%; margin-left: 80%; margin-top: -3.6%;">            
+            <label for="username" style="margin-top: -2%;">Username:</label><br>
+            <input type="text" id="username" name="username"><br><br>
+
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password"><br><br>
+
+            <label for="user_type">User Type:</label><br>
+            <select id="user_type" name="user_type">
+                <option value="admin">Admin</option>
+                <option value="teacher">Teacher</option>
+                <option value="student">Student</option>
+            </select><br><br>
+            <button type="reset" style="background: none; border: none; cursor: pointer; padding: 0;">
+                <img src="pic/delete (1).png" style="width: 24px; margin-left: 93%; margin-top: -1%; margin-bottom: 10px;">
+            </button>
+            <input type="submit" value="Register">
+        </form>
+    </main>
+    <footer>
+        <p style="margin-top: 0.5%;">&copy; SBIT School Information System</p>
+    </footer>
+</body>
+</html>
